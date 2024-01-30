@@ -1,0 +1,70 @@
+apply plugin: "com.android.application"
+
+apply from: "$rootDir/gradle/base.gradle"
+apply from: "../gradle/exported.gradle"
+
+android {
+    defaultConfig {
+        applicationId "com.example.gsyvideoplayer"
+        versionCode 21
+        versionName PROJ_VERSION
+
+        multiDexEnabled true
+
+        ndk {
+            //设置支持的SO库架构
+            abiFilters"armeabi-v7a"
+        }
+    }
+
+    viewBinding {
+        enabled = true
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../release.jks")
+            storePassword "123456"
+            keyAlias "debug"
+            keyPassword "123456"
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        release {
+            minifyEnabled true
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+    namespace 'com.example.gsyvideoplayer'
+}
+
+dependencies {
+    implementation androidDependencies.appCompat
+    implementation androidDependencies.recyclerView
+    implementation androidDependencies.core
+    implementation viewDependencies.danmakuFlameMaster
+    implementation viewDependencies.ndkBitmap
+    implementation viewDependencies.glide
+    implementation androidDependencies.design
+    implementation androidDependencies.viewpager2
+
+    implementation androidDependencies.multidex
+
+    implementation dataDependencies.okhttpUtil
+    implementation dataDependencies.okhttp
+
+    implementation dataDependencies.permissionsDispatcher
+    annotationProcessor dataDependencies.permissionsDispatcherProcessor
+
+    implementation 'com.arthenica:mobile-ffmpeg-full:4.4'
+}
