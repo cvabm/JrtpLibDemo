@@ -7,3 +7,22 @@
  3、在Jrtplib4Android/jrtp/src/main/jni/ 目录下，执行ndk-build  
  3、Jrtplib4Android/jrtp/src/main/libs/ 拷贝到项目使用  
 - isScreenShare = true 屏幕共享
+## ssrc
+```
+#include <random>
+
+uint32_t generateSSRC() {
+    // 使用随机数生成器生成随机的 32 位无符号整数作为 SSRC
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<uint32_t> dis(0, UINT32_MAX);
+    return dis(gen);
+}
+
+sessparams.SetUsePredefinedSSRC(false);  //设置使用预先定义的SSRC
+sessparams.SetOwnTimestampUnit(1.0 / 90000.0); /* 设置采样间隔 */
+sessparams.SetAcceptOwnPackets(false);   //接收自己发送的数据包
+uint32_t ssrc = generateSSRC();
+sessparams.SetPredefinedSSRC(ssrc);   
+```
+
