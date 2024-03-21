@@ -27,4 +27,21 @@ sessparams.SetPredefinedSSRC(ssrc);
 ```
 ## JNI DETECTED ERROR IN APPLICATION: use of deleted global reference 0xbf2eee3a
 查看/doc/RtpSender.cpp
+```
+// 全局变量
+jobject _globalObj = NULL;
 
+// 在方法中创建全局引用
+void myMethod(JNIEnv *env, jobject obj) {
+    _globalObj = env->NewGlobalRef(obj);
+}
+
+// 释放全局引用
+void releaseGlobalRef(JNIEnv *env) {
+    if (_globalObj != NULL) {
+        env->DeleteGlobalRef(_globalObj);
+        _globalObj = NULL;
+    }
+}
+
+```
