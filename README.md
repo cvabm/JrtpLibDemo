@@ -25,4 +25,6 @@ sessparams.SetAcceptOwnPackets(false);   //接收自己发送的数据包
 uint32_t ssrc = generateSSRC();
 sessparams.SetPredefinedSSRC(ssrc);   
 ```
+## JNI DETECTED ERROR IN APPLICATION: use of deleted global reference 0xbf2eee3a
+查看/doc/RtpSender.cpp
 
